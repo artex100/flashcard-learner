@@ -1,0 +1,163 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/outfit';
+@import '@fontsource-variable/inter';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: 'Outfit Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Purple brand scale built around #7C21D9 */
+  --color-brand-50: #f6effd;
+  --color-brand-100: #ecdcfb;
+  --color-brand-200: #d9bbf7;
+  --color-brand-300: #bf8ff1;
+  --color-brand-400: #a35ee9;
+  --color-brand-500: #7c21d9;
+  --color-brand-600: #6a1bbd;
+  --color-brand-700: #55169a;
+  --color-brand-800: #3f1073;
+  --color-brand-900: #2a0a4d;
+  --color-brand-950: #170529;
+
+  --color-accent-400: #f472b6;
+  --color-accent-500: #ec4899;
+
+  /* Strong easing curves (built-in CSS easings are too weak) */
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --shadow-glow: 0 10px 40px -10px rgb(124 33 217 / 0.45);
+  --shadow-card: 0 1px 2px rgb(23 5 41 / 0.06), 0 8px 24px -12px rgb(23 5 41 / 0.18);
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.2s linear infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) }
+    50% { transform: translateY(-10px) }
+  }
+  @keyframes shimmer {
+    from { background-position: 200% 0 }
+    to { background-position: -200% 0 }
+  }
+}
+
+@layer base {
+  :root {
+    --bg: #faf7ff;
+    --bg-elev: #ffffff;
+    --fg: #1d1030;
+    --fg-muted: #6b5f80;
+    --border: #e7ddf5;
+    --ring: #a35ee9;
+    color-scheme: light;
+  }
+  .dark {
+    --bg: #0f0818;
+    --bg-elev: #1a1026;
+    --fg: #f1e9fb;
+    --fg-muted: #a898bd;
+    --border: #2e2140;
+    --ring: #a35ee9;
+    color-scheme: dark;
+  }
+  html {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+  }
+  html.theme-transition, html.theme-transition * { transition: background-color 250ms ease, color 250ms ease, border-color 250ms ease !important; }
+  body {
+    min-height: 100dvh;
+    background:
+      radial-gradient(60rem 30rem at 110% -10%, color-mix(in oklab, var(--color-brand-500) 14%, transparent), transparent 60%),
+      radial-gradient(40rem 24rem at -10% 110%, color-mix(in oklab, var(--color-accent-500) 10%, transparent), transparent 60%),
+      var(--bg);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
+  ::selection { background: color-mix(in oklab, var(--color-brand-500) 30%, transparent); }
+  @media (prefers-reduced-motion: reduce) {
+    /* Keep opacity/color transitions, drop movement */
+    *, *::before, *::after { animation-duration: 0.01ms !important; }
+    .motion-safe-transform { transform: none !important; }
+  }
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2
+    disabled:opacity-50 disabled:pointer-events-none select-none;
+  --tw-ring-offset-color: var(--bg);
+  transition: transform 160ms var(--ease-out-strong), background-color 150ms ease, color 150ms ease, filter 150ms ease, box-shadow 150ms ease;
+  &:active { transform: scale(0.97); }
+}
+
+@layer components {
+  .surface {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow-card);
+  }
+  .text-muted { color: var(--fg-muted); }
+  .border-line { border-color: var(--border); }
+  .bg-page { background: var(--bg); }
+  .bg-elev { background: var(--bg-elev); }
+
+  .pressable { transition: transform 160ms var(--ease-out-strong); }
+  .pressable:active { transform: scale(0.97); }
+  @media (hover: hover) and (pointer: fine) {
+    .hover-lift { transition: transform 200ms var(--ease-out-strong), box-shadow 200ms ease; }
+    .hover-lift:hover { transform: translateY(-3px); box-shadow: var(--shadow-glow); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn:active, .pressable:active, .hover-lift:hover { transform: none; }
+  }
+  .btn-primary {
+    @apply btn text-white shadow-glow;
+    background-image: linear-gradient(135deg, var(--color-brand-500), var(--color-brand-400));
+  }
+  .btn-primary:hover { filter: brightness(1.07); }
+  .dark .btn-primary { background-image: linear-gradient(135deg, var(--color-brand-600), var(--color-brand-500)); }
+  .btn-secondary {
+    @apply btn;
+    background: color-mix(in oklab, var(--color-brand-500) 10%, var(--bg-elev));
+    color: var(--color-brand-600);
+    border: 1px solid color-mix(in oklab, var(--color-brand-500) 25%, transparent);
+  }
+  .dark .btn-secondary { color: var(--color-brand-200); }
+  .btn-secondary:hover { background: color-mix(in oklab, var(--color-brand-500) 18%, var(--bg-elev)); }
+  .btn-ghost { @apply btn; color: var(--fg-muted); }
+  .btn-ghost:hover { background: color-mix(in oklab, var(--fg) 6%, transparent); color: var(--fg); }
+  .btn-danger { @apply btn bg-rose-500 text-white hover:bg-rose-600; }
+
+  .input {
+    @apply w-full rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--fg);
+  }
+  .input::placeholder { color: var(--fg-muted); opacity: 0.7; }
+  .label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide; color: var(--fg-muted); }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium;
+    background: color-mix(in oklab, var(--color-brand-500) 12%, transparent);
+    color: var(--color-brand-700);
+  }
+  .dark .chip { color: var(--color-brand-200); }
+  .kbd {
+    @apply inline-flex min-w-[1.75rem] items-center justify-center rounded-md px-1.5 py-0.5 font-mono text-[11px] font-semibold;
+    background: color-mix(in oklab, var(--fg) 7%, transparent);
+    border: 1px solid var(--border);
+    border-bottom-width: 2px;
+    color: var(--fg);
+  }
+  .preserve-3d { transform-style: preserve-3d; }
+  .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+}
