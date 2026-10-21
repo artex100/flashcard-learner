@@ -5,7 +5,7 @@ import { useSettings } from '../../hooks/useSettings';
 export function CardFace({ card, compact = false }: { card: Card; compact?: boolean }) {
   const { settings } = useSettings();
   return (
-    <div className="flex flex-col items-center text-center">
+    <div className="flex w-full min-w-0 flex-col items-center text-center">
       {card.image && (
         <img
           src={card.image}
@@ -14,9 +14,9 @@ export function CardFace({ card, compact = false }: { card: Card; compact?: bool
           draggable={false}
         />
       )}
-      <h2 className={`font-bold leading-snug ${compact ? 'text-xl' : 'text-2xl sm:text-3xl'}`}>{card.title}</h2>
+      <h2 className={`max-w-full font-bold leading-snug wrap-break-word ${compact ? 'text-xl' : 'text-2xl sm:text-3xl'}`}>{card.title}</h2>
       {settings.showDescriptionOnCard && card.description && (
-        <p className="text-muted mt-3 max-w-prose whitespace-pre-line text-sm sm:text-base">{card.description}</p>
+        <p className="text-muted mt-3 max-w-prose whitespace-pre-line text-sm wrap-break-word sm:text-base">{card.description}</p>
       )}
     </div>
   );

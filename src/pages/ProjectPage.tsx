@@ -97,7 +97,7 @@ export function ProjectPage() {
       </section>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[2fr_1fr]">
-        <section>
+        <section className="min-w-0">
           <h2 className="mb-3 text-lg font-bold">
             {t('proj.cards')} <span className="text-muted text-sm font-normal">({total})</span>
           </h2>
@@ -130,7 +130,7 @@ export function ProjectPage() {
             })}
           </ul>
         </section>
-        <section>
+        <section className="min-w-0">
           <h2 className="mb-3 text-lg font-bold">{t('proj.recent')}</h2>
           {sessions.length === 0 ? (
             <p className="text-muted text-sm">{t('proj.noSessions')}</p>

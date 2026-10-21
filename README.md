@@ -92,9 +92,9 @@ The storage is designed so that many projects never slow things down: the dashbo
   thank you,gracias
   ```
 
-## Instructions for making cards using AI
+### Instructions for making cards using AI
 
-The format that this project uses for importing **only** flashcards with front and back is `CSV`, using
+The format that you need to use  for importing **only** flashcards with front and back is `CSV`, using
 `title, content` format.
 
 If you create whole project cards including multiple choise (multi), single choise (single), flip cards (flip), or open answer (typed) it uses `json`. If there are any image in the cards it's implemented to the certain question. The format needs to be just like this.
