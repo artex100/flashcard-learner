@@ -82,7 +82,7 @@ data/
 
 The storage is designed so that many projects never slow things down: the dashboard reads only `index.json`, a project file is opened only when you open that project, session logs are append-only, and every write is atomic (temp file + rename) and serialised per file. If `index.json` is ever missing it is rebuilt from `projects/` on startup.
 
-## Import formats
+## Import formats and AI prompt
 
 - **Flashcard Learner export** (`*.flashcards.json`) — full round-trip including images.
 - **CSV / TSV** — one card per line, `front,back` (also `front;back` or tab-separated). A header row like `front,back` is skipped. Every row becomes a flip card. Example:
